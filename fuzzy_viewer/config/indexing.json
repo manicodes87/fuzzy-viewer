@@ -1,0 +1,61 @@
+{
+  "excluded_dir_names": [
+    "Temp",
+    "tmp",
+    "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".tox",
+    ".nox",
+    ".next",
+    ".nuxt",
+    ".turbo",
+    ".cache",
+    "node_modules",
+    "bower_components",
+    ".venv",
+    "venv",
+    "env",
+    ".git",
+    ".hg",
+    ".svn",
+    "build",
+    "dist",
+    "out",
+    "coverage",
+    ".idea",
+    ".vs"
+  ],
+  "excluded_dir_names_windows": [
+    "$Recycle.Bin",
+    "System Volume Information",
+    "$WinREAgent"
+  ],
+  "excluded_paths_windows": [
+    "C:\\Windows",
+    "C:\\$Recycle.Bin",
+    "C:\\System Volume Information",
+    "C:\\ProgramData\\Microsoft\\Search",
+    "C:\\Windows\\Temp"
+  ],
+  "optional_excluded_paths_windows": [
+    "%LOCALAPPDATA%\\Temp",
+    "%LOCALAPPDATA%\\Packages",
+    "%LOCALAPPDATA%\\Microsoft",
+    "%USERPROFILE%\\.cache",
+    "%USERPROFILE%\\.npm",
+    "%USERPROFILE%\\.cargo\\registry",
+    "%USERPROFILE%\\.rustup",
+    "%USERPROFILE%\\.gradle\\caches",
+    "%USERPROFILE%\\.nuget\\packages",
+    "C:\\ProgramData"
+  ],
+  "settings": {
+    "case_sensitive": false,
+    "follow_symlinks": false,
+    "follow_junctions": false,
+    "scan_hidden_files": true,
+    "scan_system_files": false
+  }
+}
