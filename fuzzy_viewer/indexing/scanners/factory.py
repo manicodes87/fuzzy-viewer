@@ -1,9 +1,9 @@
 import platform
 
-from indexing.scanners.base import BaseScanner
-from indexing.scanners.windows.scandir import WindowsScandirScanner
-from indexing.scanners.windows.mft import WindowsMFTScanner
-from indexing.models import ScannerMethods
+from fuzzy_viewer.indexing.scanners.base import BaseScanner
+from fuzzy_viewer.indexing.scanners.windows.scandir import WindowsScandirScanner
+from fuzzy_viewer.indexing.scanners.windows.mft import WindowsMFTScanner
+from fuzzy_viewer.indexing.models import ScannerMethods
 
 
 def create_scanner(method: ScannerMethods) -> BaseScanner:

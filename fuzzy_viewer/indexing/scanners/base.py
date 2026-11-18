@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from collections.abc import Iterator
 
-from indexing.models import FileMetadata, ScanConfig
+from fuzzy_viewer.indexing.models import FileMetadata, ScanConfig
 
 
 class BaseScanner(ABC):
