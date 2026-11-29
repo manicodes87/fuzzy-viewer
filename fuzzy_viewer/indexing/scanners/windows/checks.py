@@ -14,6 +14,6 @@ def checkWindowsConfig(config: Path):
 
             exception_list.extend(indexing_config["excluded_dir_names"])
 
-            return map(lambda k: k.casefold(), exception_list)
+            return map(lambda k: k.lower(), exception_list)
     except IOError:
         pass

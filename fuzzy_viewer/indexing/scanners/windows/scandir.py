@@ -4,16 +4,25 @@ from fuzzy_viewer.indexing.scanners.windows.checks import checkWindowsConfig
 
 from pathlib import Path
 import os
+import logging
 
 from collections.abc import Iterator
+from queue import Queue
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] [%(threadName)s] %(message)s",
+)
 
 
 class WindowsScandirScanner(BaseScanner):
-    def scan(self, root: Path, config: list[str]) -> Iterator[FileMetadata]:
-        stack = [root]
-        while stack:
-            current_dir = stack.pop()
+    def scan(self, task_queue: Queue, config: list[str]) -> Iterator[FileMetadata]:
+        while True:
+            current_dir = task_queue.get()
             try:
+                if current_dir is None:
+                    return
+
                 with os.scandir(current_dir) as sub_dirs:
                     for sub_dir in sub_dirs:
                         try:
@@ -22,10 +31,10 @@ class WindowsScandirScanner(BaseScanner):
                             if sub_dir.is_junction():
                                 continue
                             if sub_dir.is_dir(follow_symlinks=False):
-                                if sub_dir.name.casefold() in config:
+                                if sub_dir.name.lower() in config:
                                     continue
 
-                                stack.append(sub_dir)
+                                task_queue.put(Path(sub_dir.path))
                                 continue
 
                             stat = sub_dir.stat(follow_symlinks=False)
@@ -36,7 +45,13 @@ class WindowsScandirScanner(BaseScanner):
                                 "size": stat.st_size,
                                 "modfified_at": stat.st_mtime,
                             }
-                        except OSError:
+                        except Exception:
                             continue
-            except OSError:
+            except Exception:
                 continue
+
+            finally:
+                task_queue.task_done()
+
+    def getIndexingExceptions(self, config_path: Path):
+        return checkWindowsConfig(config_path)

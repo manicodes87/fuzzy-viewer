@@ -24,16 +24,7 @@ class FileMetadata:
 
 @dataclass(slots=True)
 class ScanConfig:
-    root: Path
-
-    excluded_names: set[str] = field(default_factory=set)
-    excluded_paths: set[Path] = field(default_factory=set)
-
-    follow_symlinks: bool = False
-    follow_junctions: bool = False
-
-    scan_hidden_files: bool = True
-    scan_system_files: bool = False
+    exclusions: set[str] = field(default_factory=set)
 
     batch_size: int = 1000
 
@@ -111,6 +102,7 @@ class ScanResult:
 class ScannerMethods(Enum):
     AUTO = 0
     MFT = 1
+    IDFS = 2
 
 
 # -------------------------
